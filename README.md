@@ -7,7 +7,7 @@ RefineAlign:
 - Can hard mask problematic regions of the mitogenome (VNTR, control region, etc)
 - Provides a missingness filter to remove sequences with Ns above a set proportion
 - Refines the mafft alignment using muscle
-- Removes superfluous gaps and N positions
+- Removes superfluous gap and/or N only positions
 - Collapses identical sequences to haplotypes
 
 Made for use on the Swedish NAISS Dardel cluster but easily modifiable for other local or HPC systems.
