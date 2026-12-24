@@ -1,4 +1,4 @@
-# RefineAlign v3.0
+# RefineAlign v3.1
 ### A shell script for generating an alignment of mitogenome sequences from a fasta file.
 
 RefineAlign:
