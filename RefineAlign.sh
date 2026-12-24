@@ -5,8 +5,8 @@ set -e
 #                           #
 #       RefineAlign         #
 #       P.D. Heintzman      #
-#       20261104            #
-#       version 3.0         #
+#       20261224            #
+#       version 3.1         #
 #                           #
 #############################
 
