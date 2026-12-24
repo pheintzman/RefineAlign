@@ -67,7 +67,7 @@ def parse_regions(region_string):
 
 
 def mask_regions(sequences, reference_index, regions):
-    """Mask specified reference-coordinate regions in all non-reference sequences."""
+    """Mask reference-coordinate spans, including internal reference-gap columns, in non-reference sequences."""
 
     reference = sequences[reference_index]
 
@@ -77,26 +77,19 @@ def mask_regions(sequences, reference_index, regions):
     if len(alignment_lengths) != 1:
         raise ValueError("Sequences have different alignment lengths")
 
-    # Identify alignment columns corresponding to reference coordinates
-    problematic_columns = set()
-
+    # Map each 1-based reference coordinate to its alignment column.
+    # Gaps in the reference do not increment the reference coordinate.
+    reference_coordinate_to_column = []
     reference_position = 0
 
     for column, base in enumerate(reference):
-
-        # Gaps do not count towards reference coordinates
         if base == '-':
             continue
 
         reference_position += 1
+        reference_coordinate_to_column.append(column)
 
-        # Check whether this reference position belongs to a problematic region
-        for start, end in regions:
-            if start <= reference_position <= end:
-                problematic_columns.add(column)
-                break
-
-    # Check that all specified coordinates exist in the reference
+    # Check that all specified coordinates exist in the reference.
     reference_length = reference_position
 
     for start, end in regions:
@@ -106,6 +99,17 @@ def mask_regions(sequences, reference_index, regions):
                     start, end, reference_length
                 )
             )
+
+    # Include every alignment column from the column containing the
+    # region's first reference base through the column containing its last
+    # reference base. This also includes columns where the reference has
+    # gaps, such as insertions in other aligned sequences.
+    problematic_columns = set()
+
+    for start, end in regions:
+        first_column = reference_coordinate_to_column[start - 1]
+        last_column = reference_coordinate_to_column[end - 1]
+        problematic_columns.update(range(first_column, last_column + 1))
 
     # Mask problematic columns in all sequences except the reference
     masked_sequences = []
